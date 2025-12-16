@@ -22,7 +22,8 @@ def load_and_clean_data(filepath):
                  'first_review', 'last_review', 'calendar_last_scraped',
                  'license', 'calculated_host_listings_count_entire_homes',
                  'calculated_host_listings_count_private_rooms',
-                 'calculated_host_listings_count_shared_rooms']
+                 'calculated_host_listings_count_shared_rooms','estimated_revenue_l365d',
+                 'estimated_occupancy_l365d']
     
     df.drop(columns=[col for col in drop_cols if col in df.columns], inplace=True)
 

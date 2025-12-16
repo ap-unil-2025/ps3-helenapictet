@@ -158,7 +158,7 @@ Witness the incredible transformation of a programmer throughout the course, fro
       - Further Reading: ISL Ch. 4, Ch. 8, 
       - Further Reading: PML Ch. 8.1–8.4 (Logistic regression, generative vs discriminative classifiers), PML Ch. 8.5 (Bayesian logistic regression, optional) 
 
-**Week 9 (Nov 10): Deep Learning Primer** 
+**Week 9 (Nov 10): Deep Learning Primer (I)** 
 * [Lecture slides, week 9](lectures/lecture_9/slides/Advanced_Programming_2025_lecture_9.pdf)
     - Topics:
       - Deep learning basics
@@ -167,24 +167,34 @@ Witness the incredible transformation of a programmer throughout the course, fro
       - Network training - SGD
       - Error back-propagation
       - Some notes on overfitting
-      - [Introduction to Tensorflow, applied to supervised machine learning problems](lectures/lecture_9/demo/03_Gentle_DNN.ipynb)
+      - [Introduction to Tensorflow, applied to supervised machine learning problems (Regression)](lectures/lecture_9/demo/03_Gentle_DNN.ipynb)
       - Further Reading: ISL Ch. 10 
       - Further Reading: PML Ch. 16 (Neural networks), PML Ch. 17 (Deep learning, optimization & generalization) 
-
-**Week 10 (Nov 17): Unsupervised Machine Learning**       
+      
+**Week 10 (Nov 17): Deep Learning Primer (II)**       
 * [Lecture slides, week 10](lectures/lecture_10/slides/Advanced_Programming_2025_lecture_10.pdf) 
+    - Topics:
+        - [Warm-up with Tensorflow: Approximate analytical functions](lectures/lecture_10/demo/approx_analytical_function.ipynb)   
+        - [Introduction to Tensorflow, applied to supervised machine learning problems (classification)](lectures/lecture_9/demo/03_Gentle_DNN.ipynb)
+        - [Introduction to PyTorch, applied to supervised machine learning problems (if time permits)](lectures/lecture_10/demo/Intro_to_PyTorch.ipynb)
+        - [Introduction to Deep Learning for Sequence Modeling (Recurrent Neural Networks, LSTMs, and a first glimpse into self-attention)](lectures/lecture_10/slides/Advanced_Programming_2025_lecture_10.pdf)
+        - [LSTMs applied to Ozone time series data, and stock prices (I)](lectures/lecture_10/demo/05_RNN_intro.ipynb)
+        - [Neural Architecture Search: A concrete example](lectures/lecture_10/demo/simple_nas_random_search_10d.ipynb)
+      
+**Week 11 (Nov 24): Unsupervised Machine Learning**       
+* [Lecture slides, week 11](lectures/lecture_11/slides/Advanced_Programming_2025_lecture_11.pdf) 
     - Topics:
       - k-Means
       - Gaussian Mixture Models 
       - Expectation Maximization 
-      - [Principal Component Analysis](lectures/lecture_9/demo/PCA_Intro_Lecture_10.ipynb)
-      - Hierarchical Clustering
-      - Density-based Clustering 
+      - [Principal Component Analysis - Slides](lectures/lecture_11/slides/Advanced_Programming_2025_lecture_11b.pdf)
+      - [Principal Component Analysis - Notebook (if time permits)](lectures/lecture_11/demo/PCA_Intro_Lecture_11.ipynb)
+      - Hierarchical Clustering (if time permits)
+      - Density-based Clustering (if time permits)
       - Further Reading: ISL Ch. 10 
       - Further Reading: PML Ch. 10.1–10.4 (PCA as latent factor model), PML Ch. 11.1–11.3 (Clustering, mixture models, EM algorithm)       
-      
-**Week 11 (Nov 24): Best Practices in Data Science** 
-* [Lecture slides, week 11](lectures/lecture_11/demo)
+*  ** Illustration of a Complete Project ** (14:00 - 16:00, by Anna Smirnova)
+*  **Recap, if time permits: Best Practices in Data Science**      
     - Topics:
       - [A Grand Tour Over the Key Data Science Libraries](lectures/lecture_11/demo/Grand_Tour.ipynb)
         - [Numpy (if time permits)](lectures/lecture_11/demo/numpy.ipynb)
