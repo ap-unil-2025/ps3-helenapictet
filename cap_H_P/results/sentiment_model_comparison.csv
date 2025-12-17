@@ -1,0 +1,3 @@
+model,test_mae,test_r2,winner,num_sentiment_features
+baseline,25.107635661711925,0.449522847526701,rf,0
+sentiment,25.169367363828428,0.44051680443223795,rf,7
