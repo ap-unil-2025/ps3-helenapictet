@@ -84,7 +84,7 @@ def handle_missing_values(df):
         if col in df.columns:
             median_val = df[col].median()
             missing_count = df[col].isna().sum()
-            df[col] = df[col].fillna(median_val)   # ✅ ASSIGN BACK
+            df[col] = df[col].fillna(median_val)   # ASSIGNED BACK
             print(f"   {col}: filled {missing_count} with median ({median_val})")
 
     # 2. Host response / acceptance rates
@@ -95,7 +95,7 @@ def handle_missing_values(df):
         if col in df.columns:
             median_val = df[col].median()
             missing_count = df[col].isna().sum()
-            df[col] = df[col].fillna(median_val)   # ✅ NO inplace
+            df[col] = df[col].fillna(median_val)   # NO inplace
             print(f"   {col}: filled {missing_count} with median ({median_val:.2f})")
 
     # 3. Host superhost flag
@@ -178,7 +178,7 @@ def optimize_data_before_training(df, output_path=None):
     if 'accommodates' in df_clean.columns:
         outlier_accom = df_clean[df_clean['accommodates'] > 12]
         if len(outlier_accom) > 0:
-            print(f"⚠️  Found {len(outlier_accom)} listings with >12 accommodates")
+            print(f" Found {len(outlier_accom)} listings with >12 accommodates")
             df_clean = df_clean[df_clean['accommodates'] <= 12]
             print(f"✓ Removed extreme accommodates outliers")
     
@@ -186,7 +186,7 @@ def optimize_data_before_training(df, output_path=None):
     if 'bedrooms' in df_clean.columns:
         outlier_beds = df_clean[df_clean['bedrooms'] > 8]
         if len(outlier_beds) > 0:
-            print(f"⚠️  Found {len(outlier_beds)} listings with >8 bedrooms")
+            print(f" Found {len(outlier_beds)} listings with >8 bedrooms")
             df_clean = df_clean[df_clean['bedrooms'] <= 8]
             print(f"✓ Removed extreme bedroom outliers")
     
@@ -201,7 +201,7 @@ def optimize_data_before_training(df, output_path=None):
         # Delete old file if it exists
         if os.path.exists(output_path):
             os.remove(output_path)
-            print(f"🗑️  Deleted old file: {output_path}")
+            print(f"  Deleted old file: {output_path}")
         
         # Save new cleaned data
         df_clean.to_csv(output_path, index=False)

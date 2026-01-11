@@ -9,10 +9,10 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.feature_selection import SelectKBest, f_regression, mutual_info_regression
 
 # Import our feature engineering module
-from feature_engineering import engineer_all_features
+from review_1_2 import engineer_all_features
 
 # Create models directory
-os.makedirs('/files/capstone_Helena_Pictet/models', exist_ok=True)
+os.makedirs('/files/cap_H_P/models', exist_ok=True)
 
 
 def select_best_features(X, y, feature_names, target_k=35):
@@ -26,7 +26,7 @@ def select_best_features(X, y, feature_names, target_k=35):
     print(f"Target features: {target_k}")
     
     # Method 1: F-statistic
-    print("\n1️⃣  Running F-statistic selection...")
+    print("\n1️  Running F-statistic selection...")
     selector_f = SelectKBest(score_func=f_regression, k=target_k)
     selector_f.fit(X, y)
     f_scores = pd.DataFrame({
@@ -36,7 +36,7 @@ def select_best_features(X, y, feature_names, target_k=35):
     f_selected = set(f_scores.head(target_k)['feature'])
     
     # Method 2: Mutual Information
-    print("2️⃣  Running Mutual Information selection...")
+    print("2️  Running Mutual Information selection...")
     selector_mi = SelectKBest(score_func=mutual_info_regression, k=target_k)
     selector_mi.fit(X, y)
     mi_scores = pd.DataFrame({
@@ -46,7 +46,7 @@ def select_best_features(X, y, feature_names, target_k=35):
     mi_selected = set(mi_scores.head(target_k)['feature'])
     
     # Method 3: Random Forest importance
-    print("3️⃣  Running Random Forest importance...")
+    print("3️  Running Random Forest importance...")
     rf = RandomForestRegressor(n_estimators=100, random_state=42, n_jobs=-1)
     rf.fit(X, y)
     rf_scores = pd.DataFrame({
@@ -98,13 +98,13 @@ def prepare_data(df, use_feature_selection=True, target_features=35):
     leakage_cols = ['estimated_revenue_l365d', 'estimated_occupancy_l365d']
     for col in leakage_cols:
         if col in df.columns:
-            print(f"⚠️  Removing '{col}' (data leakage risk)")
+            print(f"  Removing '{col}' (data leakage risk)")
             df = df.drop(columns=[col])
     
     # Remove list columns that can't be used
     if 'amenities_list' in df.columns:
         df = df.drop(columns=['amenities_list'])
-        print("🗑️  Removed 'amenities_list' (list column, not model-compatible)")
+        print("  Removed 'amenities_list' (list column, not model-compatible)")
     
     # Remove redundant features
     redundant_cols = []
@@ -120,7 +120,7 @@ def prepare_data(df, use_feature_selection=True, target_features=35):
     
     for col in redundant_cols:
         if col in df.columns:
-            print(f"🗑️  Removing redundant: '{col}'")
+            print(f"  Removing redundant: '{col}'")
             df = df.drop(columns=[col])
     
     # Separate features and target
@@ -158,7 +158,7 @@ def prepare_data(df, use_feature_selection=True, target_features=35):
     missing_cols = missing_counts[missing_counts > 0]
     
     if len(missing_cols) > 0:
-        print(f"⚠️  Found {len(missing_cols)} columns with missing values:")
+        print(f" Found {len(missing_cols)} columns with missing values:")
         for col, count in missing_cols.items():
             print(f"    - {col}: {count} missing")
         X = X.fillna(X.median())
@@ -219,16 +219,16 @@ def train_random_forest(X, y):
     test_mae = mean_absolute_error(y_test, y_test_pred)
     test_r2 = r2_score(y_test, y_test_pred)
     
-    print("\n📊 Training Set:")
+    print("\n Training Set:")
     print(f"   MAE:  ${train_mae:.2f}")
     print(f"   R²:   {train_r2:.4f}")
     
-    print("\n📊 Test Set (unseen data):")
+    print("\n Test Set (unseen data):")
     print(f"   MAE:  ${test_mae:.2f}")
     print(f"   R²:   {test_r2:.4f}")
     
     overfit_gap = train_r2 - test_r2
-    print(f"\n🔍 Overfitting check:")
+    print(f"\n Overfitting check:")
     print(f"   Gap: {overfit_gap:.4f}")
     
     # Feature importance
@@ -294,16 +294,16 @@ def train_gradient_boosting(X, y):
     test_mae = mean_absolute_error(y_test, y_test_pred)
     test_r2 = r2_score(y_test, y_test_pred)
     
-    print("\n📊 Training Set:")
+    print("\n Training Set:")
     print(f"   MAE:  ${train_mae:.2f}")
     print(f"   R²:   {train_r2:.4f}")
     
-    print("\n📊 Test Set (unseen data):")
+    print("\n Test Set (unseen data):")
     print(f"   MAE:  ${test_mae:.2f}")
     print(f"   R²:   {test_r2:.4f}")
     
     overfit_gap = train_r2 - test_r2
-    print(f"\n🔍 Overfitting check:")
+    print(f"\n Overfitting check:")
     print(f"   Gap: {overfit_gap:.4f}")
     
     return {
@@ -329,23 +329,23 @@ def compare_models(rf_results, gb_results):
     print(f"\n{'Metric':<20} {'Random Forest':>15} {'Gradient Boost':>15} {'Winner':>12}")
     print("-" * 65)
     
-    mae_winner = "🏆 GB" if gb_results['test_mae'] < rf_results['test_mae'] else "🏆 RF"
+    mae_winner = " winner GB" if gb_results['test_mae'] < rf_results['test_mae'] else "winner RF"
     print(f"{'Test MAE':<20} ${rf_results['test_mae']:>14.2f} ${gb_results['test_mae']:>14.2f} {mae_winner:>12}")
     
-    r2_winner = "🏆 GB" if gb_results['test_r2'] > rf_results['test_r2'] else "🏆 RF"
+    r2_winner = "winner GB" if gb_results['test_r2'] > rf_results['test_r2'] else "winner RF"
     print(f"{'Test R²':<20} {rf_results['test_r2']:>15.4f} {gb_results['test_r2']:>15.4f} {r2_winner:>12}")
     
-    overfit_winner = "🏆 GB" if gb_results['overfitting_gap'] < rf_results['overfitting_gap'] else "🏆 RF"
+    overfit_winner = "winner GB" if gb_results['overfitting_gap'] < rf_results['overfitting_gap'] else "winner RF"
     print(f"{'Overfitting Gap':<20} {rf_results['overfitting_gap']:>15.4f} {gb_results['overfitting_gap']:>15.4f} {overfit_winner:>12}")
     
     # Determine overall winner
     if gb_results['test_mae'] < rf_results['test_mae']:
         improvement = rf_results['test_mae'] - gb_results['test_mae']
-        print(f"\n✅ Gradient Boosting wins by ${improvement:.2f}!")
+        print(f"\n Gradient Boosting wins by ${improvement:.2f}!")
         return 'gb', gb_results['model']
     else:
         difference = gb_results['test_mae'] - rf_results['test_mae']
-        print(f"\n✅ Random Forest wins by ${difference:.2f}!")
+        print(f"\n Random Forest wins by ${difference:.2f}!")
         return 'rf', rf_results['model']
 
 
@@ -357,9 +357,9 @@ def save_model(model, label_encoders, feature_cols, model_name="price_model"):
     print("SAVING MODEL & ARTIFACTS")
     print("="*60)
     
-    model_path = f'/files/capstone_Helena_Pictet/models/{model_name}.pkl'
-    encoders_path = '/files/capstone_Helena_Pictet/models/label_encoders.pkl'
-    columns_path = '/files/capstone_Helena_Pictet/models/feature_columns.pkl'
+    model_path = f'/files/cap_H_P/models/{model_name}.pkl'
+    encoders_path = '/files/cap_H_P/models/label_encoders.pkl'
+    columns_path = '/files/cap_H_P/models/feature_columns.pkl'
     
     with open(model_path, 'wb') as f:
         pickle.dump(model, f)
@@ -380,14 +380,49 @@ def save_model(model, label_encoders, feature_cols, model_name="price_model"):
     print("✓ All files load successfully!")
 
 
-if __name__ == "__main__":
+def main():
+    """Main function for training baseline model"""
     print("="*60)
     print("AIRBNB PRICE PREDICTION MODEL v4 (REFACTORED)")
     print("="*60)
     
     # Load data
     print("\nLoading data...")
-    df = pd.read_csv("/files/capstone_Helena_Pictet/data/processed/listings_features.csv")
+    df = pd.read_csv("/files/cap_H_P/data/processed/listings_final_with_features.csv")
+    print(f"✓ Loaded {len(df)} rows, {len(df.columns)} columns")
+    
+    # Feature engineering (now in separate module!)
+    df = engineer_all_features(df, include_advanced=False)
+    
+    # Prepare data (using 45 features)
+    X, y, label_encoders = prepare_data(df, use_feature_selection=True, target_features=45)
+    
+    # Train both models
+    rf_results = train_random_forest(X, y)
+    gb_results = train_gradient_boosting(X, y)
+    
+    # Compare and save best model
+    winner_name, best_model = compare_models(rf_results, gb_results)
+    save_model(best_model, label_encoders, X.columns.tolist())
+    
+    # Save feature importance
+    if winner_name == 'rf':
+        rf_results['feature_importance'].to_csv(
+            '/files/cap_H_P/models/feature_importance.csv', 
+            index=False
+        )
+    
+    print("\n" + "="*60)
+    print(" TRAINING COMPLETE!")
+    print("="*60)
+
+
+if __name__ == "__main__":
+    main()
+    
+    # Load data
+    print("\nLoading data...")
+    df = pd.read_csv("/files/cap_H_P/data/processed/listings_features.csv")
     print(f"✓ Loaded {len(df)} rows, {len(df.columns)} columns")
     
     # Feature engineering (now in separate module!)
@@ -407,10 +442,10 @@ if __name__ == "__main__":
     # Save feature importance
     if winner_name == 'rf':
         rf_results['feature_importance'].to_csv(
-            '/files/capstone_Helena_Pictet/models/feature_importance.csv', 
+            '/files/cap_H_P/models/feature_importance.csv', 
             index=False
         )
     
     print("\n" + "="*60)
-    print("✅ TRAINING COMPLETE!")
+    print(" TRAINING COMPLETE!")
     print("="*60)

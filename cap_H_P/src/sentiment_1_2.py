@@ -25,7 +25,7 @@ from train_model_1_2 import (
     save_model,
 )
 
-from feature_engineering import engineer_all_features
+from review_1_2 import engineer_all_features
 
 # -------------------------------------------------------------------
 # File paths
@@ -270,7 +270,7 @@ def train_and_compare():
         save_model(best_model_base, model_name="price_model_baseline")
         print("✓ Baseline model saved (simple signature)")
 
-    print("\n✅ DONE")
+    print("\n DONE")
 
 
 if __name__ == "__main__":
